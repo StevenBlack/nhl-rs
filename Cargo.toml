@@ -2,6 +2,7 @@
 name = "nhl"
 version = "0.2.14"
 edition = "2024"
+rust-version = "1.101"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
@@ -13,3 +14,9 @@ itertools = "0.12.1"
 reqwest = { version = "0.11.24", features = ["blocking", "json"] }
 serde = { version = "1.0.196", features = ["derive", "serde_derive"] }
 serde_json = "1.0.113"
+
+[profile.dev]
+trim-paths = "all"
+
+[profile.release]
+trim-paths = "object"
